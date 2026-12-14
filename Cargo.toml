@@ -1,0 +1,43 @@
+[package]
+name = "local-servers"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "See what is listening on your Mac, who left it running, and stop it. A CLI and SwiftBar menu bar plugin."
+authors = ["Smyan Thota"]
+license = "MIT"
+repository = "https://github.com/Smyan-Thota/swiftbar-local-servers"
+readme = "README.md"
+keywords = ["macos", "swiftbar", "ports", "processes", "menubar"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = ["/.github"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+libc = "0.2.191"
+libproc = "0.15.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints that argue with this codebase more than they help it:
+# doc comments in `cli.rs` are user-facing help text, and argument structs
+# are bags of flags by nature.
+doc_markdown = "allow"
+module_name_repetitions = "allow"
+similar_names = "allow"
+struct_excessive_bools = "allow"
