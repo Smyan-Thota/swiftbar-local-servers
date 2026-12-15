@@ -42,11 +42,23 @@ Generic port listers show a port and a pid. This shows what you need to decide w
 
 ## Install
 
-Requires macOS and a [Rust toolchain](https://rustup.rs) (1.88+). Builds for Apple silicon and Intel.
+With a [Rust toolchain](https://rustup.rs) (1.88+), on Apple silicon or Intel:
 
 ```sh
 cargo install --locked --git https://github.com/Smyan-Thota/swiftbar-local-servers
 ```
+
+Without Rust, on Apple silicon, download the binary from the
+[latest release](https://github.com/Smyan-Thota/swiftbar-local-servers/releases/latest) and move
+it to a directory on your `PATH`:
+
+```sh
+curl -fsSL https://github.com/Smyan-Thota/swiftbar-local-servers/releases/latest/download/local-servers-aarch64-apple-darwin.tar.gz | tar -xz
+sudo mkdir -p /usr/local/bin && sudo mv local-servers /usr/local/bin/
+```
+
+The binary is not notarized. Fetched with `curl` as above it runs as is; if you download it with a
+browser instead, clear the quarantine flag with `xattr -d com.apple.quarantine local-servers`.
 
 For the menu bar item, install [SwiftBar](https://swiftbar.app) (`brew install --cask swiftbar`),
 open it once to choose a plugin folder, then:
